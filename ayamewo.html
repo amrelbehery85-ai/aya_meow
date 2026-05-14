@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آية ومغامرة القطط 🐱</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6eb4;
+    --deep-pink: #e0178e;
+    --soft-pink: #ffd6ec;
+    --lavender: #c084fc;
+    --deep-purple: #7c3aed;
+    --cream: #fff8f0;
+    --dark: #1a0a2e;
+    --gold: #ffd700;
+    --heart-red: #ff4d6d;
+    --teal: #2dd4bf;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+  }
+ 
+  /* ===== SCREENS ===== */
+  .screen { display: none; width: 100%; height: 100vh; position: absolute; top: 0; left: 0; }
+  .screen.active { display: flex; }
+ 
+  /* ===== TITLE SCREEN ===== */
+  #titleScreen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 30% 20%, #3b0764 0%, #1a0a2e 40%, #0f0520 100%);
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  #titleScreen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff22'/%3E%3Ccircle cx='30' cy='10' r='0.7' fill='%23ffffff18'/%3E%3Ccircle cx='55' cy='25' r='1.2' fill='%23ffffff15'/%3E%3Ccircle cx='15' cy='45' r='0.8' fill='%23ffffff20'/%3E%3Ccircle cx='48' cy='52' r='1' fill='%23ffffff18'/%3E%3C/svg%3E");
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+ 
+  @keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
+ 
+  .title-hearts {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+ 
+  .floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 6s ease-in infinite;
+    opacity: 0;
+  }
+ 
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: .7; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+ 
+  .game-logo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink), var(--gold), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: .5rem;
+    animation: logoPulse 2s ease-in-out infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(255,110,180,.5));
+    z-index: 2;
+  }
+ 
+  @keyframes logoPulse {
+    0%,100% { filter: drop-shadow(0 0 20px rgba(255,110,180,.5)); }
+    50%      { filter: drop-shadow(0 0 40px rgba(255,110,180,.9)); }
+  }
+ 
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--soft-pink);
+    margin-bottom: 3rem;
+    opacity: .9;
+    z-index: 2;
+    text-align: center;
+  }
+ 
+  .pixel-cat-title {
+    font-size: 5rem;
+    animation: catBounce 1s ease-in-out infinite;
+    z-index: 2;
+    margin-bottom: 1rem;
+  }
+ 
+  @keyframes catBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+ 
+  .btn-start {
+    background: linear-gradient(135deg, var(--deep-pink), var(--lavender));
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(255,110,180,.6), 0 4px 20px rgba(0,0,0,.4);
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .btn-start::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: rgba(255,255,255,.3);
+    transform: skewX(-20deg);
+    transition: left .4s;
+  }
+ 
+  .btn-start:hover { transform: scale(1.08); box-shadow: 0 0 50px rgba(255,110,180,.9); }
+  .btn-start:hover::after { left: 120%; }
+ 
+  /* ===== GAME SCREEN ===== */
+  #gameScreen {
+    flex-direction: column;
+    background: #0a0020;
+  }
+ 
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .6rem 1.5rem;
+    background: rgba(255,110,180,.15);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(255,110,180,.3);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+ 
+  .hud-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+ 
+  .hearts-display { color: var(--heart-red); font-size: 1.3rem; }
+  .cats-display   { color: var(--gold); }
+  .level-display  { color: var(--lavender); }
+ 
+  #gameCanvas {
+    flex: 1;
+    display: block;
+    width: 100%;
+  }
+ 
+  /* ===== STORY SCREEN ===== */
+  #storyScreen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #3b0764, #1a0a2e);
+    z-index: 100;
+  }
+ 
+  .story-box {
+    background: rgba(255,255,255,.05);
+    border: 2px solid rgba(255,110,180,.4);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 600px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 60px rgba(255,110,180,.3);
+    animation: fadeSlide .8s ease both;
+  }
+ 
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .story-emoji  { font-size: 5rem; display: block; margin-bottom: 1rem; animation: pulse 1.5s ease infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+ 
+  .story-title  { font-size: 2rem; font-weight: 900; color: var(--pink); margin-bottom: 1rem; }
+  .story-text   { font-size: 1.1rem; line-height: 2; color: rgba(255,255,255,.9); margin-bottom: 2rem; }
+ 
+  .btn-next {
+    background: linear-gradient(135deg, var(--deep-pink), var(--deep-purple));
+    border: none; padding: .8rem 2.5rem; border-radius: 30px;
+    color: white; font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,110,180,.5);
+    transition: all .3s;
+  }
+  .btn-next:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(255,110,180,.8); }
+ 
+  /* ===== WIN SCREEN ===== */
+  #winScreen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2d0a4e, #0a0020);
+    z-index: 200;
+  }
+ 
+  .win-box {
+    text-align: center;
+    animation: winEntrance 1s ease both;
+  }
+ 
+  @keyframes winEntrance {
+    from { opacity: 0; transform: scale(.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+ 
+  .win-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--pink), var(--lavender));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin: 1rem 0;
+  }
+ 
+  .win-hearts { font-size: 4rem; animation: heartRain 1s ease infinite; }
+  @keyframes heartRain { 0%,100% { transform: scale(1) rotate(-5deg); } 50% { transform: scale(1.2) rotate(5deg); } }
+ 
+  .win-message { font-size: 1.2rem; color: var(--soft-pink); line-height: 2; margin: 1.5rem 0; }
+ 
+  .confetti-wrap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+ 
+  /* ===== CONTROLS HINT ===== */
+  .controls-hint {
+    position: absolute;
+    bottom: 10px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.4);
+    font-size: .75rem;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+  }
+ 
+  /* ===== MOBILE CONTROLS ===== */
+  .mobile-controls {
+    display: none;
+    position: absolute;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    gap: 12px;
+    z-index: 20;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+ 
+  @media (max-width: 768px) {
+    .mobile-controls { display: flex; }
+    .controls-hint { display: none; }
+  }
+ 
+  .ctrl-btn {
+    width: 60px; height: 60px;
+    background: rgba(255,110,180,.3);
+    border: 2px solid rgba(255,110,180,.6);
+    border-radius: 50%;
+    color: white; font-size: 1.5rem;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(5px);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s;
+  }
+  .ctrl-btn:active { background: rgba(255,110,180,.6); }
+ 
+  /* ===== DIALOGUE BOX ===== */
+  .dialogue-overlay {
+    position: absolute;
+    bottom: 80px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10,0,32,.9);
+    border: 2px solid var(--pink);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    max-width: 500px; width: 90%;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: white;
+    z-index: 30;
+    box-shadow: 0 0 30px rgba(255,110,180,.5);
+    animation: dialoguePop .3s ease both;
+    display: none;
+  }
+  .dialogue-overlay.show { display: block; }
+  @keyframes dialoguePop {
+    from { opacity: 0; transform: translateX(-50%) scale(.9); }
+    to   { opacity: 1; transform: translateX(-50%) scale(1); }
+  }
+  .dialogue-name { color: var(--pink); font-weight: 700; margin-bottom: .3rem; }
+</style>
+</head>
+<body>
+ 
+<!-- ===== TITLE SCREEN ===== -->
+<div id="titleScreen" class="screen active">
+  <div class="title-hearts" id="titleHearts"></div>
+  <div class="pixel-cat-title">🐱</div>
+  <div class="game-logo">مغامرة آية<br>والقطط المفقودة</div>
+  <div class="subtitle">قصة حب 💕 مع كل قطة تجديها</div>
+  <button class="btn-start" onclick="startGame()">ابدأ المغامرة ✨</button>
+</div>
+ 
+<!-- ===== STORY SCREEN (Intro) ===== -->
+<div id="storyScreen" class="screen">
+  <div class="story-box">
+    <span class="story-emoji" id="storyEmoji">🐱</span>
+    <div class="story-title" id="storyTitle">قصة آية</div>
+    <div class="story-text" id="storyText"></div>
+    <button class="btn-next" id="storyBtn" onclick="nextStory()">التالي ←</button>
+  </div>
+</div>
+ 
+<!-- ===== GAME SCREEN ===== -->
+<div id="gameScreen" class="screen">
+  <div class="hud">
+    <div class="hud-item"><span>❤️</span><span class="hearts-display" id="livesDisplay">3</span></div>
+    <div class="hud-item"><span>🐱</span><span class="cats-display" id="catsDisplay">0 / 5</span></div>
+    <div class="hud-item level-display">المستوى الأول 🌸</div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+  <div class="dialogue-overlay" id="dialogueBox">
+    <div class="dialogue-name" id="dialogueName"></div>
+    <div id="dialogueText"></div>
+  </div>
+  <div class="controls-hint">← → للتحرك | ↑ للقفز | Space للقفز</div>
+  <div class="mobile-controls">
+    <button class="ctrl-btn" id="btnLeft">←</button>
+    <button class="ctrl-btn" id="btnJump">↑</button>
+    <button class="ctrl-btn" id="btnRight">→</button>
+  </div>
+</div>
+ 
+<!-- ===== WIN SCREEN ===== -->
+<div id="winScreen" class="screen">
+  <div class="confetti-wrap" id="confettiWrap"></div>
+  <div class="win-box">
+    <div class="win-hearts" id="winHearts">💖</div>
+    <div class="win-title" id="winTitle">أحسنتِ يا آية! 🎉</div>
+    <div class="win-message" id="winMessage"></div>
+    <button class="btn-next" onclick="restartGame()">العب مجدداً 🔄</button>
+  </div>
+</div>
+ 
+<script>
+// ==============================
+//   STORY DATA
+// ==============================
+const stories = [
+  {
+    emoji: "🌸",
+    title: "يومٌ مختلف",
+    text: "آية فتاة تحب القطط كثيراً...\nلكن اليوم اكتشفت أن 5 قطط صغيرة ضاعت في الحديقة السحرية! 😿"
+  },
+  {
+    emoji: "💌",
+    title: "رسالة عمرو",
+    text: "وصلتها رسالة من عمرو يقول:\n\"آية، سأكون في نهاية الحديقة أنتظرك... أجمعي القطط وتعالي إليّ 💕\""
+  },
+  {
+    emoji: "🐾",
+    title: "المهمة",
+    text: "جمعي القطط الـ 5 وابلغي نهاية الحديقة لتلتقي بعمرو!\nاحذري من الشوك وانتبهي للمنصات! 🌟"
+  }
+];
+let storyIndex = 0;
+ 
+function showStoryScreen() {
+  document.getElementById('storyScreen').classList.add('active');
+  loadStory();
+}
+ 
+function loadStory() {
+  const s = stories[storyIndex];
+  document.getElementById('storyEmoji').textContent = s.emoji;
+  document.getElementById('storyTitle').textContent = s.title;
+  document.getElementById('storyText').textContent = s.text;
+  document.getElementById('storyBtn').textContent =
+    storyIndex < stories.length - 1 ? 'التالي ←' : 'ابدأ اللعبة! 🎮';
+}
+ 
+function nextStory() {
+  storyIndex++;
+  if (storyIndex >= stories.length) {
+    document.getElementById('storyScreen').classList.remove('active');
+    document.getElementById('gameScreen').classList.add('active');
+    initGame();
+  } else {
+    loadStory();
+  }
+}
+ 
+function startGame() {
+  document.getElementById('titleScreen').classList.remove('active');
+  showStoryScreen();
+}
+ 
+// ==============================
+//   FLOATING HEARTS (title)
+// ==============================
+(function spawnTitleHearts() {
+  const container = document.getElementById('titleHearts');
+  const hearts = ['💕','💖','💗','💓','🌸','✨','🐱'];
+  setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (4 + Math.random() * 4) + 's';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }, 600);
+})();
+ 
+// ==============================
+//   GAME ENGINE
+// ==============================
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+ 
+let game = {};
+let raf;
+ 
+// ------ Dialogue system ------
+let dialogueTimer = null;
+function showDialogue(name, text, duration = 3500) {
+  const box = document.getElementById('dialogueBox');
+  document.getElementById('dialogueName').textContent = name;
+  document.getElementById('dialogueText').textContent  = text;
+  box.classList.add('show');
+  clearTimeout(dialogueTimer);
+  dialogueTimer = setTimeout(() => box.classList.remove('show'), duration);
+}
+ 
+// ------ Confetti ------
+function spawnConfetti() {
+  const wrap = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors = ['#ff6eb4','#ffd700','#c084fc','#2dd4bf','#ff4d6d','#fff'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (2 + Math.random() * 4) + 's';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.style.width = p.style.height = (6 + Math.random() * 10) + 'px';
+    wrap.appendChild(p);
+  }
+}
+ 
+// ------ WIN ------
+function showWin() {
+  cancelAnimationFrame(raf);
+  const winMessages = [
+    "جمعتِ كل القطط الصغيرة وركضتِ إليه...\nعمرو فتح ذراعيه وقال:\n\"كنت أنتظرك يا آية... أنتِ أجمل مغامرة في حياتي 💖\"",
+  ];
+  document.getElementById('winTitle').textContent = 'مبروك يا آية بعشق تقويمك! 🎊';
+  document.getElementById('winMessage').textContent = winMessages[0];
+  document.getElementById('winHearts').textContent = '💖💕💖';
+  document.getElementById('winScreen').classList.add('active');
+  spawnConfetti();
+}
+ 
+// ------ GAME OVER ------
+function showGameOver() {
+  cancelAnimationFrame(raf);
+  document.getElementById('winTitle').textContent = 'آية وقعت! 😿';
+  document.getElementById('winMessage').textContent = 'لا تستسلمي يا آية!\nعمرو ينتظرك في النهاية... حاولي مرة أخرى! 💪💕';
+  document.getElementById('winHearts').textContent = '😿';
+  document.getElementById('winScreen').classList.add('active');
+}
+ 
+function restartGame() {
+  document.getElementById('winScreen').classList.remove('active');
+  storyIndex = 0;
+  showStoryScreen();
+}
+ 
+// ==============================
+//   INIT GAME
+// ==============================
+function initGame() {
+  resizeCanvas();
+  buildLevel();
+  setupInput();
+  loop();
+}
+ 
+function resizeCanvas() {
+  canvas.width  = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+ 
+// ==============================
+//   LEVEL BUILDER
+// ==============================
+const TILE = 48;
+ 
+function buildLevel() {
+  const W = canvas.width;
+  const H = canvas.height;
+ 
+  // ---- Player ----
+  game.player = {
+    x: 80, y: H - TILE * 3,
+    w: 36, h: 36,
+    vx: 0, vy: 0,
+    speed: 4,
+    jumpForce: -14,
+    onGround: false,
+    facing: 1, // 1 right, -1 left
+    frame: 0, frameTimer: 0,
+    lives: 3,
+    cats: 0,
+    totalCats: 5,
+    metAmr: false,
+    invincible: 0
+  };
+ 
+  // ---- Platforms ----
+  game.platforms = [
+    // Ground
+    { x: 0, y: H - TILE, w: W * 0.3, h: TILE },
+    { x: W * 0.35, y: H - TILE, w: W * 0.2, h: TILE },
+    { x: W * 0.6, y: H - TILE, w: W * 0.4, h: TILE },
+    // Floating
+    { x: W * 0.15, y: H - TILE * 3.5, w: W * 0.12, h: TILE * 0.5 },
+    { x: W * 0.32, y: H - TILE * 5,   w: W * 0.12, h: TILE * 0.5 },
+    { x: W * 0.5,  y: H - TILE * 3.5, w: W * 0.12, h: TILE * 0.5 },
+    { x: W * 0.67, y: H - TILE * 5.5, w: W * 0.12, h: TILE * 0.5 },
+    { x: W * 0.82, y: H - TILE * 3.5, w: W * 0.15, h: TILE * 0.5 },
+    // High platforms
+    { x: W * 0.42, y: H - TILE * 7.5, w: W * 0.14, h: TILE * 0.5 },
+  ];
+ 
+  // ---- Cats (collectibles) ----
+  const catPositions = [
+    { x: W * 0.16, y: H - TILE * 4.5 },
+    { x: W * 0.33, y: H - TILE * 6 },
+    { x: W * 0.51, y: H - TILE * 4.5 },
+    { x: W * 0.68, y: H - TILE * 6.5 },
+    { x: W * 0.43, y: H - TILE * 8.5 },
+  ];
+  game.cats = catPositions.map((p, i) => ({
+    ...p, w: 28, h: 28, collected: false, id: i,
+    bobOffset: i * 1.2, // stagger bobbing
+  }));
+ 
+  // ---- Spikes (hazards) ----
+  game.spikes = [
+    { x: W * 0.28, y: H - TILE * 1,   w: TILE * 0.6, h: 16 },
+    { x: W * 0.56, y: H - TILE * 1,   w: TILE * 0.6, h: 16 },
+    { x: W * 0.75, y: H - TILE * 1,   w: TILE * 0.6, h: 16 },
+  ];
+ 
+  // ---- Amr (goal) ----
+  game.amr = {
+    x: W * 0.88, y: H - TILE * 4.6,
+    w: 38, h: 40,
+    frame: 0, frameTimer: 0,
+    triggered: false,
+  };
+ 
+  // ---- Particles ----
+  game.particles = [];
+ 
+  // ---- Background ----
+  game.bgStars = Array.from({ length: 80 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.5,
+    a: Math.random(),
+    speed: Math.random() * 0.5 + 0.2,
+  }));
+ 
+  // ---- Flowers / decorations ----
+  game.flowers = Array.from({ length: 15 }, (_, i) => ({
+    x: (W / 14) * i + 20,
+    y: H - TILE - 12,
+    type: Math.floor(Math.random() * 3),
+  }));
+ 
+  // ---- Camera ----
+  game.cam = { x: 0, y: 0 };
+ 
+  // ---- Lives display ----
+  updateHUD();
+ 
+  // ---- Intro dialogue ----
+  setTimeout(() => showDialogue('آية', 'لازم ألاقي القطط الـ5 وأوصل لعمرو! 💕'), 600);
+}
+ 
+function updateHUD() {
+  document.getElementById('livesDisplay').textContent = '❤️'.repeat(game.player.lives);
+  document.getElementById('catsDisplay').textContent  = game.player.cats + ' / ' + game.player.totalCats;
+}
+ 
+// ==============================
+//   INPUT
+// ==============================
+const keys = {};
+ 
+function setupInput() {
+  window.addEventListener('keydown', e => { keys[e.code] = true; });
+  window.addEventListener('keyup',   e => { keys[e.code] = false; });
+ 
+  // Mobile buttons
+  const press = id => { document.getElementById(id).addEventListener('touchstart', e => { e.preventDefault(); keys[id] = true; }); document.getElementById(id).addEventListener('touchend', e => { e.preventDefault(); keys[id] = false; }); };
+  press('btnLeft'); press('btnRight'); press('btnJump');
+  document.getElementById('btnLeft').addEventListener('mousedown',  () => keys['btnLeft']  = true);
+  document.getElementById('btnLeft').addEventListener('mouseup',    () => keys['btnLeft']  = false);
+  document.getElementById('btnRight').addEventListener('mousedown', () => keys['btnRight'] = true);
+  document.getElementById('btnRight').addEventListener('mouseup',   () => keys['btnRight'] = false);
+  document.getElementById('btnJump').addEventListener('mousedown',  () => keys['btnJump']  = true);
+  document.getElementById('btnJump').addEventListener('mouseup',    () => keys['btnJump']  = false);
+}
+ 
+// ==============================
+//   PHYSICS
+// ==============================
+const GRAVITY = 0.55;
+ 
+function updatePlayer() {
+  const p = game.player;
+  if (p.invincible > 0) p.invincible--;
+ 
+  // Horizontal
+  const left  = keys['ArrowLeft']  || keys['KeyA'] || keys['btnLeft'];
+  const right = keys['ArrowRight'] || keys['KeyD'] || keys['btnRight'];
+  const jump  = keys['ArrowUp']    || keys['KeyW'] || keys['Space'] || keys['btnJump'];
+ 
+  if (left)  { p.vx = -p.speed; p.facing = -1; }
+  else if (right) { p.vx = p.speed; p.facing = 1; }
+  else        { p.vx *= 0.8; }
+ 
+  // Jump
+  if (jump && p.onGround) {
+    p.vy = p.jumpForce;
+    p.onGround = false;
+    spawnParticles(p.x + p.w/2, p.y + p.h, '#ffd6ec', 6);
+  }
+ 
+  p.vy += GRAVITY;
+  p.x  += p.vx;
+  p.y  += p.vy;
+ 
+  // Animate frame
+  p.frameTimer++;
+  if (p.frameTimer > 8) { p.frame = (p.frame + 1) % 2; p.frameTimer = 0; }
+ 
+  // Platform collision
+  p.onGround = false;
+  for (const pl of game.platforms) {
+    if (rectOverlap(p, pl)) {
+      // From above
+      if (p.vy >= 0 && p.y + p.h - p.vy <= pl.y + 4) {
+        p.y  = pl.y - p.h;
+        p.vy = 0;
+        p.onGround = true;
+      } else if (p.vy < 0 && p.y - p.vy >= pl.y + pl.h - 4) {
+        p.y  = pl.y + pl.h;
+        p.vy = 0;
+      } else {
+        // Side
+        if (p.vx > 0) p.x = pl.x - p.w;
+        else p.x = pl.x + pl.w;
+        p.vx = 0;
+      }
+    }
+  }
+ 
+  // Fall death
+  if (p.y > canvas.height + 80) {
+    p.lives--;
+    updateHUD();
+    if (p.lives <= 0) { showGameOver(); return; }
+    p.x = 80; p.y = canvas.height - TILE * 3;
+    p.vx = p.vy = 0;
+    p.invincible = 90;
+    showDialogue('آية', 'آخ! هاقوم تاني 💪');
+  }
+ 
+  // Left boundary
+  if (p.x < 0) p.x = 0;
+ 
+  // Cat collection
+  for (const cat of game.cats) {
+    if (!cat.collected && rectOverlap(p, { x: cat.x, y: cat.y, w: cat.w, h: cat.h })) {
+      cat.collected = true;
+      p.cats++;
+      updateHUD();
+      spawnParticles(cat.x + 14, cat.y + 14, '#ffd700', 12);
+      const msgs = ['قطة حلوة! 😻','ياه قطة تانية! 🐱','اتجمعتِ! 💕','عمرو هيفرح بيكِ! 🥰','واحدة كمان! ✨'];
+      showDialogue('آية', msgs[p.cats - 1] || 'جمعتِها كلها! 🎉');
+    }
+  }
+ 
+  // Spike collision
+  if (p.invincible === 0) {
+    for (const sp of game.spikes) {
+      if (rectOverlap(p, { x: sp.x, y: sp.y, w: sp.w, h: sp.h })) {
+        p.lives--;
+        p.invincible = 90;
+        p.vy = p.jumpForce * 0.7;
+        updateHUD();
+        if (p.lives <= 0) { showGameOver(); return; }
+        showDialogue('آية', 'آوووه! الشوك وجع الف سلامه يا اية 🌵');
+      }
+    }
+  }
+ 
+  // Meet Amr
+  const amr = game.amr;
+  if (!amr.triggered && p.cats >= p.totalCats &&
+      rectOverlap(p, { x: amr.x, y: amr.y, w: amr.w, h: amr.h })) {
+    amr.triggered = true;
+    showDialogue('عمرو', 'آية! جيتي أخيراً... كنت مستنياكِ يا صاحبه التقويم الجميل 💖');
+    setTimeout(showWin, 2500);
+  }
+}
+ 
+function rectOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x &&
+         a.y < b.y + b.h && a.y + a.h > b.y;
+}
+ 
+// ==============================
+//   PARTICLES
+// ==============================
+function spawnParticles(x, y, color, n) {
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 / n) * i + Math.random() * 0.5;
+    const speed = 2 + Math.random() * 3;
+    game.particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      life: 1, decay: 0.03 + Math.random() * 0.03,
+      color,
+      size: 4 + Math.random() * 4,
+    });
+  }
+}
+ 
+function updateParticles() {
+  game.particles = game.particles.filter(p => p.life > 0);
+  for (const p of game.particles) {
+    p.x += p.vx; p.y += p.vy;
+    p.vy += 0.1;
+    p.life -= p.decay;
+  }
+}
+ 
+// ==============================
+//   DRAW
+// ==============================
+const t = { v: 0 }; // time counter
+ 
+function draw() {
+  const W = canvas.width;
+  const H = canvas.height;
+  t.v += 0.04;
+ 
+  ctx.clearRect(0, 0, W, H);
+ 
+  // Sky gradient
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0,   '#0a0020');
+  sky.addColorStop(0.6, '#1a0a3e');
+  sky.addColorStop(1,   '#2a0a5e');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+ 
+  // Stars
+  for (const s of game.bgStars) {
+    ctx.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t.v * s.speed + s.a));
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+ 
+  // Moon
+  ctx.fillStyle = '#fff8dc';
+  ctx.shadowColor = '#fff8dc';
+  ctx.shadowBlur = 30;
+  ctx.beginPath();
+  ctx.arc(W * 0.9, 60, 36, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1a0a3e';
+  ctx.beginPath();
+  ctx.arc(W * 0.9 + 12, 52, 30, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+ 
+  // Platforms
+  for (const pl of game.platforms) {
+    drawPlatform(pl);
+  }
+ 
+  // Flowers
+  for (const fl of game.flowers) {
+    drawFlower(fl);
+  }
+ 
+  // Spikes
+  for (const sp of game.spikes) {
+    drawSpikes(sp);
+  }
+ 
+  // Cats
+  for (const cat of game.cats) {
+    if (!cat.collected) {
+      drawCat(cat.x, cat.y + Math.sin(t.v + cat.bobOffset) * 4);
+    }
+  }
+ 
+  // Amr
+  drawAmr(game.amr);
+ 
+  // Particles
+ for (const p of game.particles) {
+
+  if(
+    typeof p.x !== 'number' ||
+    typeof p.y !== 'number' ||
+    typeof p.size !== 'number' ||
+    typeof p.life !== 'number'
+  ){
+    continue;
+  }
+
+  const radius = p.size * p.life;
+
+  if(radius <= 0) continue;
+
+  ctx.globalAlpha = p.life;
+
+  ctx.fillStyle = p.color || 'white';
+
+  ctx.beginPath();
+
+  ctx.arc(
+    p.x,
+    p.y,
+    radius,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fill();
+}
+
+ctx.globalAlpha = 1;
+ 
+  // Player
+  drawPlayer(game.player);
+ 
+  // Hearts UI floating hint
+  if (game.player.cats >= game.player.totalCats && !game.amr.triggered) {
+    ctx.fillStyle = 'rgba(255,110,180,0.8)';
+    ctx.font = 'bold 16px Tajawal';
+    ctx.textAlign = 'center';
+    ctx.fillText('اذهبي لعمرو زوجك حبيبك يا ايوتي! →', W * 0.5, 60);
+  }
+}
+ 
+function drawPlatform(pl) {
+  // Glow
+  ctx.shadowColor = '#c084fc';
+  ctx.shadowBlur  = 10;
+  // Base
+  const grad = ctx.createLinearGradient(pl.x, pl.y, pl.x, pl.y + pl.h);
+  grad.addColorStop(0, '#4a1080');
+  grad.addColorStop(1, '#2a0850');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.roundRect(pl.x, pl.y, pl.w, pl.h, 6);
+  ctx.fill();
+  // Top stripe
+  ctx.fillStyle = '#7c3aed';
+  ctx.beginPath();
+  ctx.roundRect(pl.x, pl.y, pl.w, 6, [6, 6, 0, 0]);
+  ctx.fill();
+  // Sparkles on top
+  ctx.shadowBlur = 0;
+}
+ 
+function drawFlower(fl) {
+  const types = ['🌸', '🌺', '💐'];
+  ctx.font = '18px serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(types[fl.type], fl.x, fl.y);
+}
+ 
+function drawSpikes(sp) {
+  ctx.fillStyle = '#ff4d6d';
+  ctx.shadowColor = '#ff4d6d';
+  ctx.shadowBlur = 8;
+  const n = Math.floor(sp.w / 14);
+  const sw = sp.w / n;
+  for (let i = 0; i < n; i++) {
+    ctx.beginPath();
+    ctx.moveTo(sp.x + i * sw,         sp.y + sp.h);
+    ctx.lineTo(sp.x + i * sw + sw/2,  sp.y);
+    ctx.lineTo(sp.x + (i+1) * sw,     sp.y + sp.h);
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+ 
+// ---- Draw Cat (pixel emoji style) ----
+function drawCat(x, y) {
+  ctx.save();
+  ctx.shadowColor = '#ffd700';
+  ctx.shadowBlur = 15;
+  ctx.font = '26px serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🐱', x + 14, y + 24);
+  ctx.restore();
+}
+ 
+// ---- Draw Amr ----
+function drawAmr(amr) {
+  amr.frameTimer++;
+  if (amr.frameTimer > 20) { amr.frame = (amr.frame + 1) % 2; amr.frameTimer = 0; }
+ 
+  const bob = Math.sin(t.v * 2) * 3;
+  ctx.save();
+ 
+  if (game.player.cats >= game.player.totalCats) {
+    // Glowing when ready to meet
+    ctx.shadowColor = '#ff6eb4';
+    ctx.shadowBlur  = 30 + Math.sin(t.v * 3) * 10;
+  }
+ 
+  // Body
+  ctx.fillStyle = '#1e40af';
+  ctx.beginPath();
+  ctx.roundRect(amr.x + 8, amr.y + 18 + bob, 22, 22, 4);
+  ctx.fill();
+ 
+  // Head
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(amr.x + 19, amr.y + 12 + bob, 13, 0, Math.PI * 2);
+  ctx.fill();
+ 
+  // Eyes
+  ctx.fillStyle = '#1e40af';
+  ctx.beginPath(); ctx.arc(amr.x + 14, amr.y + 10 + bob, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(amr.x + 24, amr.y + 10 + bob, 2.5, 0, Math.PI * 2); ctx.fill();
+ 
+  // Smile
+  ctx.strokeStyle = '#1e40af';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(amr.x + 19, amr.y + 15 + bob, 5, 0.2, Math.PI - 0.2);
+  ctx.stroke();
+ 
+  // Arms waving
+  const wave = Math.sin(t.v * 3) * 15;
+  ctx.fillStyle = '#1e40af';
+  // Left arm
+  ctx.save();
+  ctx.translate(amr.x + 8, amr.y + 22 + bob);
+  ctx.rotate((-0.5 + wave * 0.02) * Math.PI / 4);
+  ctx.fillRect(-4, 0, 7, 14);
+  ctx.restore();
+  // Right arm (waving)
+  ctx.save();
+  ctx.translate(amr.x + 30, amr.y + 22 + bob);
+  ctx.rotate((0.5 + wave * 0.04) * Math.PI / 4);
+  ctx.fillRect(-3, 0, 7, 14);
+  ctx.restore();
+ 
+  // Heart above amr when all cats collected
+  if (game.player.cats >= game.player.totalCats) {
+    ctx.font = '20px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('💖', amr.x + 19, amr.y - 10 + bob);
+  }
+ 
+  // Name tag
+  ctx.fillStyle = 'rgba(255,110,180,0.9)';
+  ctx.font = 'bold 13px Tajawal';
+  ctx.textAlign = 'center';
+  ctx.fillText('عمرو', amr.x + 19, amr.y - 5 + bob - 20);
+ 
+  ctx.restore();
+}
+ 
+// ---- Draw Player (Aya) ----
+function drawPlayer(p) {
+  if (p.invincible > 0 && Math.floor(p.invincible / 5) % 2 === 0) return;
+ 
+  ctx.save();
+  const bob = p.onGround ? 0 : 0;
+ 
+  // Shadow
+  ctx.fillStyle = 'rgba(255,110,180,0.15)';
+  ctx.beginPath();
+  ctx.ellipse(p.x + p.w/2, p.y + p.h + 2, 14, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+ 
+  ctx.translate(p.x + p.w/2, p.y + p.h/2);
+  if (p.facing === -1) ctx.scale(-1, 1);
+ 
+  // Dress / body
+  ctx.fillStyle = '#ec4899';
+  ctx.beginPath();
+  ctx.roundRect(-10, 0, 20, 16, 3);
+  ctx.fill();
+ 
+  // Skirt
+  ctx.fillStyle = '#f472b6';
+  ctx.beginPath();
+  ctx.moveTo(-13, 14); ctx.lineTo(13, 14);
+  ctx.lineTo(16, 24);  ctx.lineTo(-16, 24);
+  ctx.closePath();
+  ctx.fill();
+ 
+  // Legs
+  const legSwing = p.onGround ? Math.sin(t.v * 8) * 6 : 0;
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(-8, 24, 7, 10);
+  ctx.fillRect(1 + legSwing * 0.2, 24, 7, 10);
+ 
+  // Shoes
+  ctx.fillStyle = '#7c3aed';
+  ctx.beginPath(); ctx.roundRect(-10, 32, 9, 5, 2); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(1, 32, 9, 5, 2); ctx.fill();
+ 
+  // Head
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(0, -8, 13, 0, Math.PI * 2);
+  ctx.fill();
+ 
+  // Hair
+  ctx.fillStyle = '#78350f';
+  ctx.beginPath();
+  ctx.ellipse(0, -18, 13, 7, 0, Math.PI, 0);
+  ctx.fill();
+  // Hair side
+  ctx.beginPath();
+  ctx.ellipse(13, -12, 4, 8, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+ 
+  // Eyes
+  ctx.fillStyle = '#1e1b4b';
+  ctx.beginPath(); ctx.arc(-5, -9, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(5,  -9, 2.5, 0, Math.PI * 2); ctx.fill();
+  // Eye shine
+  ctx.fillStyle = 'white';
+  ctx.beginPath(); ctx.arc(-4, -10, 1, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(6,  -10, 1, 0, Math.PI * 2); ctx.fill();
+ 
+  // Smile
+  ctx.strokeStyle = '#be185d';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, -5, 4, 0.3, Math.PI - 0.3);
+  ctx.stroke();
+ 
+  // Arms
+  const armSwing = p.onGround ? Math.sin(t.v * 8) * 10 : -20;
+  ctx.fillStyle = '#fbbf24';
+  ctx.save(); ctx.translate(-12, 2); ctx.rotate((armSwing * Math.PI) / 180);
+  ctx.fillRect(-3, 0, 6, 12); ctx.restore();
+  ctx.save(); ctx.translate(12, 2); ctx.rotate((-armSwing * Math.PI) / 180);
+  ctx.fillRect(-3, 0, 6, 12); ctx.restore();
+ 
+  ctx.restore();
+}
+ 
+// ==============================
+//   GAME LOOP
+// ==============================
+function loop() {
+  updatePlayer();
+  updateParticles();
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+ 
+// Resize handler
+window.addEventListener('resize', () => {
+  if (document.getElementById('gameScreen').classList.contains('active')) {
+    resizeCanvas();
+    buildLevel();
+  }
+});
+</script>
+</body>
+</html>
